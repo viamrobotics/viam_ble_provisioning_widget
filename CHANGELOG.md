@@ -1,6 +1,3 @@
-## Unreleased
-- Adds optional `appAddress` to `BluetoothProvisioningFlow`, `BluetoothTetheringFlow` and `writeConfig`, so machines created outside production (e.g. staging) are provisioned against the matching cloud address instead of always `app.viam.com`
-
 ## 1.0.0
 - Removes `permission_handler` as package dependency
 - Avoid creating new locations in example project
