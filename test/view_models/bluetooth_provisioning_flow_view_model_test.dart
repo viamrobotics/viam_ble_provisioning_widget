@@ -106,7 +106,7 @@ void main() {
             psk: 'viamsetup',
             fragmentId: null,
             fragmentOverride: true,
-            appAddress: defaultAppAddress,
+            appAddress: 'https://app.viam.com:443',
           ),
         ).called(1);
       } catch (e) {
@@ -191,33 +191,37 @@ void main() {
 
     group('on wifi credentials', () {
       test('success', () async {
-        when(mockConnectBluetoothDeviceRepository.writeConfig(
-                viam: mockViam,
-                robot: mockRobot,
-                mainRobotPart: mockRobotPart,
-                ssid: 'ssid',
-                password: 'password',
-                psk: 'viamsetup',
-                fragmentId: null,
-                fragmentOverride: true,
-                appAddress: defaultAppAddress))
-            .thenAnswer((_) => Future.value());
+        when(
+          mockConnectBluetoothDeviceRepository.writeConfig(
+            viam: mockViam,
+            robot: mockRobot,
+            mainRobotPart: mockRobotPart,
+            ssid: 'ssid',
+            password: 'password',
+            psk: 'viamsetup',
+            fragmentId: null,
+            fragmentOverride: true,
+            appAddress: 'https://app.viam.com:443',
+          ),
+        ).thenAnswer((_) => Future.value());
         final result = await vmNewMachine.onWifiCredentials(null, 'ssid', 'password');
         expect(result, true);
       });
 
       test('failure', () async {
-        when(mockConnectBluetoothDeviceRepository.writeConfig(
-                viam: mockViam,
-                robot: mockRobot,
-                mainRobotPart: mockRobotPart,
-                ssid: 'ssid',
-                password: 'password',
-                psk: 'viamsetup',
-                fragmentId: null,
-                fragmentOverride: true,
-                appAddress: defaultAppAddress))
-            .thenAnswer((_) => Future.error('Error'));
+        when(
+          mockConnectBluetoothDeviceRepository.writeConfig(
+            viam: mockViam,
+            robot: mockRobot,
+            mainRobotPart: mockRobotPart,
+            ssid: 'ssid',
+            password: 'password',
+            psk: 'viamsetup',
+            fragmentId: null,
+            fragmentOverride: true,
+            appAddress: 'https://app.viam.com:443',
+          ),
+        ).thenAnswer((_) => Future.error('Error'));
         final result = await vmNewMachine.onWifiCredentials(null, 'ssid', 'password');
         expect(result, false);
       });

@@ -9,7 +9,7 @@ class BluetoothProvisioningFlow extends StatefulWidget {
     required mainRobotPart,
     required String psk,
     required String? fragmentId,
-    String appAddress = defaultAppAddress,
+    String appAddress = 'https://app.viam.com:443',
     required String agentMinimumVersion,
     required BluetoothProvisioningFlowCopy copy,
     required onSuccess,
