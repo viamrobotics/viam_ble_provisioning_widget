@@ -58,6 +58,3 @@ part 'src/repositories/connect_bluetooth_device_repository.dart';
 part 'src/repositories/checking_device_online_repository.dart';
 part 'src/repositories/scan_bluetooth_devices_repository.dart';
 part 'src/repositories/checking_agent_online_repository.dart';
-
-/// cloud address written to the device over BLE when none is given; pass a different one to provision against another environment (e.g. staging)
-const String defaultAppAddress = 'https://app.viam.com:443';
