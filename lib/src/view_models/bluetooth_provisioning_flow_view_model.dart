@@ -10,15 +10,15 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
   final String agentMinimumVersion;
   final BluetoothProvisioningFlowCopy copy;
 
+  /// the cloud address the device authenticates against, written over BLE alongside the part credentials
+  final String appAddress;
+
   /// if not specified, the fragmentId read from the connected device will be used instead
   final String? fragmentId;
   BluetoothDevice? get device => connectBluetoothDeviceRepository.connectedDevice;
 
   final RobotPart _mainRobotPart;
   final String _psk;
-
-  /// the cloud address the device authenticates against, written over BLE alongside the part credentials
-  final String appAddress;
 
   /// based on isNewMachine initially, but can be determined by reading the device status
   bool get isConfigured => _isConfigured;
@@ -63,7 +63,7 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
     required mainRobotPart,
     required String psk,
     required this.fragmentId,
-    this.appAddress = defaultAppAddress,
+    this.appAddress = 'https://app.viam.com:443',
     this.agentMinimumVersion = '0.20.0',
     required this.copy,
     required this.onSuccess,
