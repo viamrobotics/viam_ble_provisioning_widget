@@ -52,6 +52,7 @@ class ConnectBluetoothDeviceRepository {
     required String psk,
     required String? fragmentId,
     required bool fragmentOverride,
+    String appAddress = defaultAppAddress,
   }) async {
     if (_connectedDevice == null || _connectedDevice?.isConnected == false) {
       throw Exception('No connected device');
@@ -64,6 +65,7 @@ class ConnectBluetoothDeviceRepository {
         partId: mainRobotPart.id,
         secret: mainRobotPart.secret,
         apiKey: null,
+        appAddress: appAddress,
         psk: psk,
       );
     }

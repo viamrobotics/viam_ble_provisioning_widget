@@ -106,11 +106,47 @@ void main() {
             psk: 'viamsetup',
             fragmentId: null,
             fragmentOverride: true,
+            appAddress: defaultAppAddress,
           ),
         ).called(1);
       } catch (e) {
         fail('Expected no exception');
       }
+    });
+
+    test('write config passes a custom app address', () async {
+      const stagingAppAddress = 'https://app.viam.dev:443';
+      final vmStaging = BluetoothProvisioningFlowViewModel(
+        viam: mockViam,
+        robot: mockRobot,
+        isNewMachine: true,
+        connectBluetoothDeviceRepository: mockConnectBluetoothDeviceRepository,
+        checkingDeviceOnlineRepository: mockCheckingDeviceOnlineRepository,
+        checkingAgentOnlineRepository: mockCheckingAgentOnlineRepository,
+        mainRobotPart: mockRobotPart,
+        psk: 'viamsetup',
+        fragmentId: null,
+        appAddress: stagingAppAddress,
+        copy: BluetoothProvisioningFlowCopy(),
+        onSuccess: () {},
+        existingMachineExit: () {},
+        nonexistentMachineExit: () {},
+        agentMinimumVersionExit: () {},
+      );
+      await vmStaging.writeConfig(ssid: 'ssid', password: 'password');
+      verify(
+        mockConnectBluetoothDeviceRepository.writeConfig(
+          viam: mockViam,
+          robot: mockRobot,
+          mainRobotPart: mockRobotPart,
+          ssid: 'ssid',
+          password: 'password',
+          psk: 'viamsetup',
+          fragmentId: null,
+          fragmentOverride: true,
+          appAddress: stagingAppAddress,
+        ),
+      ).called(1);
     });
 
     test('agent version below minimum', () async {
@@ -163,7 +199,8 @@ void main() {
                 password: 'password',
                 psk: 'viamsetup',
                 fragmentId: null,
-                fragmentOverride: true))
+                fragmentOverride: true,
+                appAddress: defaultAppAddress))
             .thenAnswer((_) => Future.value());
         final result = await vmNewMachine.onWifiCredentials(null, 'ssid', 'password');
         expect(result, true);
@@ -178,7 +215,8 @@ void main() {
                 password: 'password',
                 psk: 'viamsetup',
                 fragmentId: null,
-                fragmentOverride: true))
+                fragmentOverride: true,
+                appAddress: defaultAppAddress))
             .thenAnswer((_) => Future.error('Error'));
         final result = await vmNewMachine.onWifiCredentials(null, 'ssid', 'password');
         expect(result, false);
