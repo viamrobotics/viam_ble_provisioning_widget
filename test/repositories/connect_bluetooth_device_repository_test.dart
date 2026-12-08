@@ -199,6 +199,7 @@ void main() {
           psk: 'viamsetup',
           fragmentId: null,
           fragmentOverride: false,
+          appAddress: 'https://app.viam.com:443',
         );
 
         verify(partIdCharacteristic.write(any)).called(1);
@@ -227,6 +228,7 @@ void main() {
         psk: 'viamsetup',
         fragmentId: null,
         fragmentOverride: false,
+        appAddress: 'https://app.viam.com:443',
       );
 
       verifyNever(partIdCharacteristic.write(any));
@@ -254,6 +256,7 @@ void main() {
         psk: 'viamsetup',
         fragmentId: null,
         fragmentOverride: false,
+        appAddress: 'https://app.viam.com:443',
       );
 
       verify(partIdCharacteristic.write(any)).called(1);
@@ -277,6 +280,7 @@ void main() {
           psk: 'viamsetup',
           fragmentId: null,
           fragmentOverride: false,
+          appAddress: 'https://app.viam.com:443',
         );
       } catch (e) {
         expect(e.toString(), equals('Exception: No connected device'));
@@ -302,6 +306,7 @@ void main() {
         psk: 'viamsetup',
         fragmentId: null,
         fragmentOverride: true,
+        appAddress: 'https://app.viam.com:443'
       );
 
       verify(partIdCharacteristic.write(any)).called(1);

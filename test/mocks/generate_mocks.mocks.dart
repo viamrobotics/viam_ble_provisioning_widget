@@ -879,6 +879,12 @@ class MockBluetoothCharacteristic extends _i1.Mock
       ) as _i2.Guid);
 
   @override
+  int get instanceId => (super.noSuchMethod(
+        Invocation.getter(#instanceId),
+        returnValue: 0,
+      ) as int);
+
+  @override
   _i2.Guid get uuid => (super.noSuchMethod(
         Invocation.getter(#uuid),
         returnValue: _FakeGuid_1(
@@ -5824,10 +5830,11 @@ class MockConnectBluetoothDeviceRepository extends _i1.Mock
   }
 
   @override
-  _i17.Future<void> connect(_i3.BluetoothDevice? device) => (super.noSuchMethod(
+  _i17.Future<void> connect(_i3.BluetoothDevice? newDevice) =>
+      (super.noSuchMethod(
         Invocation.method(
           #connect,
-          [device],
+          [newDevice],
         ),
         returnValue: _i17.Future<void>.value(),
         returnValueForMissingStub: _i17.Future<void>.value(),
@@ -5853,6 +5860,7 @@ class MockConnectBluetoothDeviceRepository extends _i1.Mock
     required String? psk,
     required String? fragmentId,
     required bool? fragmentOverride,
+    String? appAddress = 'https://app.viam.com:443',
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -5867,6 +5875,7 @@ class MockConnectBluetoothDeviceRepository extends _i1.Mock
             #psk: psk,
             #fragmentId: fragmentId,
             #fragmentOverride: fragmentOverride,
+            #appAddress: appAddress,
           },
         ),
         returnValue: _i17.Future<void>.value(),
