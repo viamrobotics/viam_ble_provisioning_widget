@@ -5,12 +5,7 @@ class CheckConnectedDeviceOnlineScreen extends StatefulWidget {
   final VoidCallback handleError;
   final CheckConnectedDeviceOnlineScreenViewModel viewModel;
 
-  const CheckConnectedDeviceOnlineScreen({
-    super.key,
-    required this.viewModel,
-    required this.handleSuccess,
-    required this.handleError,
-  });
+  const CheckConnectedDeviceOnlineScreen({super.key, required this.viewModel, required this.handleSuccess, required this.handleError});
 
   @override
   State<CheckConnectedDeviceOnlineScreen> createState() => _CheckConnectedDeviceOnlineScreenState();
@@ -35,15 +30,12 @@ class _CheckConnectedDeviceOnlineScreenState extends State<CheckConnectedDeviceO
             DeviceOnlineState.idle => _CheckingWidget(), // could be in this state right before starting to check, but not long
             DeviceOnlineState.checking => _CheckingWidget(),
             DeviceOnlineState.success => _SuccessWidget(
-                title: widget.viewModel.successTitle,
-                subtitle: widget.viewModel.successSubtitle,
-                handleSuccess: widget.handleSuccess,
-                cta: widget.viewModel.successCta,
-              ),
-            DeviceOnlineState.errorConnecting => _ErrorWidget(
-                errorMessage: widget.viewModel.errorMessage,
-                handleError: widget.handleError,
-              ),
+              title: widget.viewModel.successTitle,
+              subtitle: widget.viewModel.successSubtitle,
+              handleSuccess: widget.handleSuccess,
+              cta: widget.viewModel.successCta,
+            ),
+            DeviceOnlineState.errorConnecting => _ErrorWidget(errorMessage: widget.viewModel.errorMessage, handleError: widget.handleError),
           },
         );
       },
@@ -74,17 +66,9 @@ class _SuccessWidget extends StatelessWidget {
           SizedBox(height: 24),
           Text(title, style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
           SizedBox(height: 8),
-          Text(
-            subtitle,
-            style: Theme.of(context).textTheme.bodyLarge,
-            textAlign: TextAlign.center,
-            maxLines: null,
-          ),
+          Text(subtitle, style: Theme.of(context).textTheme.bodyLarge, textAlign: TextAlign.center, maxLines: null),
           Spacer(),
-          FilledButton(
-            onPressed: handleSuccess,
-            child: Text(cta),
-          ),
+          FilledButton(onPressed: handleSuccess, child: Text(cta)),
           SizedBox(height: 16),
         ],
       ),
@@ -105,10 +89,7 @@ class _CheckingWidget extends StatelessWidget {
           children: [
             CircularProgressIndicator(),
             SizedBox(height: 32),
-            Text(
-              'Finishing up...',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
+            Text('Finishing up...', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
             SizedBox(height: 16),
             Text(
               'Please keep this screen open until setup is complete. This should take a minute or two.',
@@ -150,10 +131,7 @@ class _ErrorWidget extends StatelessWidget {
             maxLines: 2,
           ),
           Spacer(),
-          FilledButton(
-            onPressed: handleError,
-            child: Text('Try again'),
-          ),
+          FilledButton(onPressed: handleError, child: Text('Try again')),
           SizedBox(height: 16),
         ],
       ),

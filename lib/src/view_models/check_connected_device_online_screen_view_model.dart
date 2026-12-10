@@ -34,8 +34,8 @@ class CheckConnectedDeviceOnlineScreenViewModel extends ChangeNotifier {
     required this.successCta,
     required CheckingDeviceOnlineRepository checkingDeviceOnlineRepository,
     required this._connectBluetoothDeviceRepository,
-  })  : _checkingDeviceOnlineRepository = checkingDeviceOnlineRepository,
-        _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
+  }) : _checkingDeviceOnlineRepository = checkingDeviceOnlineRepository,
+       _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
     _deviceOnlineSubscription = _checkingDeviceOnlineRepository.deviceOnlineStateStream.listen((state) {
       deviceOnlineState = state;
     });

@@ -1,12 +1,7 @@
 part of '../../viam_flutter_bluetooth_provisioning_widget.dart';
 
 class StepTile extends StatelessWidget {
-  const StepTile({
-    super.key,
-    required this.stepNumber,
-    required this.children,
-    required this.onTap,
-  });
+  const StepTile({super.key, required this.stepNumber, required this.children, required this.onTap});
 
   final String stepNumber;
   final List<InlineSpan> children;
@@ -20,26 +15,15 @@ class StepTile extends StatelessWidget {
       leading: Container(
         width: 20,
         height: 20,
-        decoration: BoxDecoration(
-          color: Colors.grey.shade300,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: Colors.grey.shade300, shape: BoxShape.circle),
         alignment: Alignment.center,
-        child: Text(
-          stepNumber,
-          style: TextStyle(
-            fontSize: 12,
-          ),
-        ),
+        child: Text(stepNumber, style: TextStyle(fontSize: 12)),
       ),
       horizontalTitleGap: 8,
       contentPadding: const EdgeInsets.only(left: 0),
       title: RichText(
         textAlign: TextAlign.start,
-        text: TextSpan(
-          style: textTheme,
-          children: children,
-        ),
+        text: TextSpan(style: textTheme, children: children),
       ),
     );
   }

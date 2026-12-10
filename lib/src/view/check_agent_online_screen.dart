@@ -26,10 +26,7 @@ class _CheckAgentOnlineScreenState extends State<CheckAgentOnlineScreen> {
           children: [
             CircularProgressIndicator(),
             SizedBox(height: 32),
-            Text(
-              'Trying to connect...',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
+            Text('Trying to connect...', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
             SizedBox(height: 16),
             Text(
               'Attempting to use Bluetooth to share your phone’s cellular connection',

@@ -70,9 +70,9 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
     required this.existingMachineExit,
     required this.nonexistentMachineExit,
     required this.agentMinimumVersionExit,
-  })  : _mainRobotPart = mainRobotPart,
-        _isConfigured = !isNewMachine,
-        _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
+  }) : _mainRobotPart = mainRobotPart,
+       _isConfigured = !isNewMachine,
+       _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
     _deviceOnlineSubscription = checkingDeviceOnlineRepository.deviceOnlineStateStream.listen((state) {
       deviceOnlineState = state;
     });
@@ -195,9 +195,7 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(copy.existingMachineDialogTitle),
-          content: Text(
-            copy.existingMachineDialogSubtitle,
-          ),
+          content: Text(copy.existingMachineDialogSubtitle),
           actions: <Widget>[
             OutlinedButton(
               child: Text(copy.existingMachineDialogCta),

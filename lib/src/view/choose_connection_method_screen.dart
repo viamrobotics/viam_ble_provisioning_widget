@@ -6,11 +6,7 @@ class ChooseConnectionMethodScreen extends StatefulWidget {
   final void Function(InternetConnectionOption) onConnectionOptionSelected;
   final String cellularSubtitle;
 
-  const ChooseConnectionMethodScreen({
-    super.key,
-    required this.onConnectionOptionSelected,
-    required this.cellularSubtitle,
-  });
+  const ChooseConnectionMethodScreen({super.key, required this.onConnectionOptionSelected, required this.cellularSubtitle});
 
   @override
   State<ChooseConnectionMethodScreen> createState() => _ChooseConnectionMethodScreenState();
@@ -57,10 +53,7 @@ class _ChooseConnectionMethodScreenState extends State<ChooseConnectionMethodScr
                   ),
                   child: RadioListTile<InternetConnectionOption>(
                     value: InternetConnectionOption.wifi,
-                    title: const Text(
-                      'Wi-Fi, Ethernet, or Starlink',
-                      style: TextStyle(fontWeight: FontWeight.w500),
-                    ),
+                    title: const Text('Wi-Fi, Ethernet, or Starlink', style: TextStyle(fontWeight: FontWeight.w500)),
                     subtitle: const Text('Recommend. Most reliable connection.'),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     dense: false,
@@ -75,10 +68,7 @@ class _ChooseConnectionMethodScreenState extends State<ChooseConnectionMethodScr
                   child: RadioListTile<InternetConnectionOption>(
                     key: ValueKey('tether-method'),
                     value: InternetConnectionOption.cellular,
-                    title: const Text(
-                      'Use phone\'s cellular connection',
-                      style: TextStyle(fontWeight: FontWeight.w500),
-                    ),
+                    title: const Text('Use phone\'s cellular connection', style: TextStyle(fontWeight: FontWeight.w500)),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -97,11 +87,7 @@ class _ChooseConnectionMethodScreenState extends State<ChooseConnectionMethodScr
           ),
           const Spacer(),
           const Spacer(),
-          FilledButton(
-            key: ValueKey('next'),
-            onPressed: selectedOption != null ? _handleNextPressed : null,
-            child: const Text('Next'),
-          ),
+          FilledButton(key: ValueKey('next'), onPressed: selectedOption != null ? _handleNextPressed : null, child: const Text('Next')),
         ],
       ),
     );

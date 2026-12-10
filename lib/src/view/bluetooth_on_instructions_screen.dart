@@ -5,12 +5,7 @@ class BluetoothOnInstructionsScreen extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const BluetoothOnInstructionsScreen({
-    super.key,
-    required this.handleNextTapped,
-    required this.title,
-    required this.subtitle,
-  });
+  const BluetoothOnInstructionsScreen({super.key, required this.handleNextTapped, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +34,7 @@ class BluetoothOnInstructionsScreen extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            FilledButton(
-              onPressed: handleNextTapped,
-              child: Text('Next'),
-            ),
+            FilledButton(onPressed: handleNextTapped, child: Text('Next')),
           ],
         ),
       ),

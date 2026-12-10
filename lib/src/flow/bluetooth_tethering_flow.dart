@@ -19,11 +19,7 @@ class BluetoothTetheringFlow extends StatefulWidget {
   }) {
     final connectBluetoothDeviceRepository = ConnectBluetoothDeviceRepository();
     final checkingAgentOnlineRepository = CheckingAgentOnlineRepository(device: null);
-    final checkingDeviceOnlineRepository = CheckingDeviceOnlineRepository(
-      device: null,
-      viam: viam,
-      robot: robot,
-    );
+    final checkingDeviceOnlineRepository = CheckingDeviceOnlineRepository(device: null, viam: viam, robot: robot);
     viewModel = BluetoothProvisioningFlowViewModel(
       viam: viam,
       robot: robot,
@@ -53,9 +49,7 @@ class BluetoothTetheringFlow extends StatefulWidget {
       tipsDialogCtaText: copy.connectedDeviceTipsDialogCtaText,
     );
     scanningVm = BluetoothScanningScreenViewModel(
-      scanBluetoothDevicesRepository: ScanBluetoothDevicesRepository(
-        viamBluetoothProvisioning: ViamBluetoothProvisioning(),
-      ),
+      scanBluetoothDevicesRepository: ScanBluetoothDevicesRepository(viamBluetoothProvisioning: ViamBluetoothProvisioning()),
       connectBluetoothDeviceRepository: connectBluetoothDeviceRepository,
       title: copy.bluetoothScanningTitle,
       scanCtaText: copy.bluetoothScanningScanCtaText,
@@ -201,10 +195,7 @@ class _BluetoothTetheringFlowState extends State<BluetoothTetheringFlow> {
                         subtitle: widget.viewModel.copy.internetQuestionSubtitle,
                       ),
                       if (!_hasInternetConnection && widget.viewModel.device != null) ...[
-                        SetupTetheringScreen(
-                          onCtaTapped: _unlockBluetoothPairing,
-                          machineName: widget.viewModel.copy.tetheringMachineName,
-                        ),
+                        SetupTetheringScreen(onCtaTapped: _unlockBluetoothPairing, machineName: widget.viewModel.copy.tetheringMachineName),
                         PairingInstructionsScreen(
                           onCtaTapped: _onNextPage,
                           title: widget.viewModel.copy.pairingInstructionsTitle,

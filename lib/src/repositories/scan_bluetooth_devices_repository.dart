@@ -33,11 +33,13 @@ class ScanBluetoothDevicesRepository {
   }
 
   Future<void> initialize() async {
-    viamBluetoothProvisioning.initialize(poweredOn: (poweredOn) async {
-      if (poweredOn) {
-        await startScan();
-      }
-    });
+    viamBluetoothProvisioning.initialize(
+      poweredOn: (poweredOn) async {
+        if (poweredOn) {
+          await startScan();
+        }
+      },
+    );
   }
 
   Future<void> startScan() async {
