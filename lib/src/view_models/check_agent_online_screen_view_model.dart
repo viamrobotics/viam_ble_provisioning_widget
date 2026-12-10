@@ -21,9 +21,8 @@ class CheckAgentOnlineScreenViewModel extends ChangeNotifier {
     required this.successTitle,
     required this.successSubtitle,
     required this.checkingAgentOnlineRepository,
-    required ConnectBluetoothDeviceRepository connectBluetoothDeviceRepository,
-  })  : _connectBluetoothDeviceRepository = connectBluetoothDeviceRepository,
-        _agentOnline = checkingAgentOnlineRepository.agentOnline {
+    required this._connectBluetoothDeviceRepository,
+  })  : _agentOnline = checkingAgentOnlineRepository.agentOnline {
     _agentOnlineSubscription = checkingAgentOnlineRepository.agentOnlineStateStream.listen((state) {
       agentOnline = state;
     });

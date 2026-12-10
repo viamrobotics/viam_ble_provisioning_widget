@@ -96,7 +96,7 @@ class _BluetoothTetheringFlowState extends State<BluetoothTetheringFlow> {
   bool _agentOnline = false;
 
   @override
-  initState() {
+  void initState() {
     super.initState();
     _setupAgentOnlineListener();
   }

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:io';
 
 // package imports
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:collection/collection.dart';
 import 'package:viam_flutter_provisioning/viam_bluetooth_provisioning.dart';

@@ -28,7 +28,7 @@ class ConnectedBluetoothDeviceScreenViewModel extends ChangeNotifier {
   final ConnectBluetoothDeviceRepository _connectBluetoothDeviceRepository;
 
   ConnectedBluetoothDeviceScreenViewModel({
-    required ConnectBluetoothDeviceRepository connectBluetoothDeviceRepository,
+    required this._connectBluetoothDeviceRepository,
     required this.title,
     required this.subtitle,
     required this.scanCtaText,
@@ -36,7 +36,7 @@ class ConnectedBluetoothDeviceScreenViewModel extends ChangeNotifier {
     required this.tipsDialogTitle,
     required this.tipsDialogSubtitle,
     required this.tipsDialogCtaText,
-  }) : _connectBluetoothDeviceRepository = connectBluetoothDeviceRepository;
+  });
 
   Future<void> readNetworkList(BuildContext? context) async {
     try {

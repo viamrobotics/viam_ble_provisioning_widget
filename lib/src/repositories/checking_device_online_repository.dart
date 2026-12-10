@@ -9,8 +9,8 @@ class CheckingDeviceOnlineRepository {
     required this.viam,
     required this.robot,
     required this.device,
-    Duration interval = const Duration(seconds: 5),
-  }) : _interval = interval;
+    this._interval = const Duration(seconds: 5),
+  });
 
   Stream<DeviceOnlineState> get deviceOnlineStateStream => _deviceOnlineStateController.stream;
   final StreamController<DeviceOnlineState> _deviceOnlineStateController = StreamController<DeviceOnlineState>.broadcast();
