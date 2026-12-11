@@ -7,8 +7,13 @@ class PairingInstructionsScreen extends StatelessWidget {
   final String iOSSubtitle;
   final String androidSubtitle;
 
-  const PairingInstructionsScreen(
-      {super.key, required this.onCtaTapped, required this.title, required this.iOSSubtitle, required this.androidSubtitle});
+  const PairingInstructionsScreen({
+    super.key,
+    required this.onCtaTapped,
+    required this.title,
+    required this.iOSSubtitle,
+    required this.androidSubtitle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +42,7 @@ class PairingInstructionsScreen extends StatelessWidget {
             FilledButton(
               key: ValueKey('confirm-paired'),
               onPressed: onCtaTapped,
-              child: Text(
-                'Continue',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
+              child: Text('Continue', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
         ),

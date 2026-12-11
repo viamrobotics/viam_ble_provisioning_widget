@@ -61,7 +61,7 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
     required this.checkingDeviceOnlineRepository,
     required this.checkingAgentOnlineRepository,
     required mainRobotPart,
-    required String psk,
+    required this._psk,
     required this.fragmentId,
     this.appAddress = 'https://app.viam.com:443',
     this.agentMinimumVersion = '0.20.0',
@@ -70,10 +70,9 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
     required this.existingMachineExit,
     required this.nonexistentMachineExit,
     required this.agentMinimumVersionExit,
-  })  : _mainRobotPart = mainRobotPart,
-        _psk = psk,
-        _isConfigured = !isNewMachine,
-        _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
+  }) : _mainRobotPart = mainRobotPart,
+       _isConfigured = !isNewMachine,
+       _deviceOnlineState = checkingDeviceOnlineRepository.deviceOnlineState {
     _deviceOnlineSubscription = checkingDeviceOnlineRepository.deviceOnlineStateStream.listen((state) {
       deviceOnlineState = state;
     });
@@ -196,9 +195,7 @@ class BluetoothProvisioningFlowViewModel extends ChangeNotifier {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(copy.existingMachineDialogTitle),
-          content: Text(
-            copy.existingMachineDialogSubtitle,
-          ),
+          content: Text(copy.existingMachineDialogSubtitle),
           actions: <Widget>[
             OutlinedButton(
               child: Text(copy.existingMachineDialogCta),

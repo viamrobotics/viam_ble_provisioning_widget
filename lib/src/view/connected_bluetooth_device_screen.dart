@@ -4,11 +4,7 @@ class ConnectedBluetoothDeviceScreen extends StatefulWidget {
   final void Function(String ssid, String? psk) handleWifiCredentials;
   final ConnectedBluetoothDeviceScreenViewModel viewModel;
 
-  const ConnectedBluetoothDeviceScreen({
-    super.key,
-    required this.handleWifiCredentials,
-    required this.viewModel,
-  });
+  const ConnectedBluetoothDeviceScreen({super.key, required this.handleWifiCredentials, required this.viewModel});
 
   @override
   State<ConnectedBluetoothDeviceScreen> createState() => _ConnectedBluetoothDeviceScreenState();
@@ -23,40 +19,39 @@ class _ConnectedBluetoothDeviceScreenState extends State<ConnectedBluetoothDevic
       builder: (dialogContext) {
         bool obscureText = false;
         TextEditingController passkeyController = TextEditingController();
-        return StatefulBuilder(builder: (context, setDialogState) {
-          return AlertDialog(
-            title: Text(wifiNetwork.ssid),
-            content: TextFormField(
-              autofocus: true,
-              autocorrect: false,
-              controller: passkeyController,
-              obscureText: obscureText,
-              decoration: InputDecoration(
-                labelText: 'Password',
-                suffixIcon: IconButton(
-                  icon: Icon(obscureText ? Icons.visibility_off : Icons.visibility, color: Colors.black),
-                  onPressed: () => setDialogState(() => obscureText = !obscureText),
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: Text(wifiNetwork.ssid),
+              content: TextFormField(
+                autofocus: true,
+                autocorrect: false,
+                controller: passkeyController,
+                obscureText: obscureText,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  suffixIcon: IconButton(
+                    icon: Icon(obscureText ? Icons.visibility_off : Icons.visibility, color: Colors.black),
+                    onPressed: () => setDialogState(() => obscureText = !obscureText),
+                  ),
                 ),
+                onChanged: (value) => setDialogState(() => passkeyController.text = value),
               ),
-              onChanged: (value) => setDialogState(() => passkeyController.text = value),
-            ),
-            actions: <Widget>[
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text("Cancel"),
-              ),
-              FilledButton(
-                onPressed: passkeyController.text.isNotEmpty
-                    ? () {
-                        widget.handleWifiCredentials(wifiNetwork.ssid, passkeyController.text);
-                        Navigator.of(dialogContext).pop();
-                      }
-                    : null,
-                child: Text('Connect'),
-              ),
-            ],
-          );
-        });
+              actions: <Widget>[
+                OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text("Cancel")),
+                FilledButton(
+                  onPressed: passkeyController.text.isNotEmpty
+                      ? () {
+                          widget.handleWifiCredentials(wifiNetwork.ssid, passkeyController.text);
+                          Navigator.of(dialogContext).pop();
+                        }
+                      : null,
+                  child: Text('Connect'),
+                ),
+              ],
+            );
+          },
+        );
       },
     );
   }
@@ -113,11 +108,7 @@ class _ConnectedBluetoothDeviceScreenState extends State<ConnectedBluetoothDevic
             ),
             Padding(
               padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 24.0),
-              child: Text(
-                widget.viewModel.subtitle,
-                style: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 2,
-              ),
+              child: Text(widget.viewModel.subtitle, style: Theme.of(context).textTheme.bodyLarge, maxLines: 2),
             ),
             widget.viewModel.isLoadingNetworks && widget.viewModel.wifiNetworks.isEmpty
                 ? Expanded(

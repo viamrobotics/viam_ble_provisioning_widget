@@ -6,13 +6,7 @@ class IntroScreenOne extends StatelessWidget {
   final String subtitle;
   final String ctaText;
 
-  const IntroScreenOne({
-    super.key,
-    required this.handleCtaTapped,
-    required this.title,
-    required this.subtitle,
-    required this.ctaText,
-  });
+  const IntroScreenOne({super.key, required this.handleCtaTapped, required this.title, required this.subtitle, required this.ctaText});
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +34,7 @@ class IntroScreenOne extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          FilledButton(
-            key: ValueKey('screen-1-cta'),
-            onPressed: handleCtaTapped,
-            child: Text(ctaText),
-          ),
+          FilledButton(key: ValueKey('screen-1-cta'), onPressed: handleCtaTapped, child: Text(ctaText)),
         ],
       ),
     );

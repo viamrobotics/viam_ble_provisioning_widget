@@ -18,11 +18,7 @@ class BluetoothProvisioningFlow extends StatefulWidget {
     required agentMinimumVersionExit,
   }) {
     final connectBluetoothDeviceRepository = ConnectBluetoothDeviceRepository();
-    final checkingDeviceOnlineRepository = CheckingDeviceOnlineRepository(
-      device: null,
-      viam: viam,
-      robot: robot,
-    );
+    final checkingDeviceOnlineRepository = CheckingDeviceOnlineRepository(device: null, viam: viam, robot: robot);
     viewModel = BluetoothProvisioningFlowViewModel(
       viam: viam,
       robot: robot,
@@ -52,9 +48,7 @@ class BluetoothProvisioningFlow extends StatefulWidget {
       tipsDialogCtaText: copy.connectedDeviceTipsDialogCtaText,
     );
     scanningVm = BluetoothScanningScreenViewModel(
-      scanBluetoothDevicesRepository: ScanBluetoothDevicesRepository(
-        viamBluetoothProvisioning: ViamBluetoothProvisioning(),
-      ),
+      scanBluetoothDevicesRepository: ScanBluetoothDevicesRepository(viamBluetoothProvisioning: ViamBluetoothProvisioning()),
       connectBluetoothDeviceRepository: connectBluetoothDeviceRepository,
       title: copy.bluetoothScanningTitle,
       scanCtaText: copy.bluetoothScanningScanCtaText,

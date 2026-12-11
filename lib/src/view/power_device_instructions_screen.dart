@@ -5,12 +5,7 @@ class PowerDeviceInstructionsScreen extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const PowerDeviceInstructionsScreen({
-    super.key,
-    required this.handleNextTapped,
-    required this.title,
-    required this.subtitle,
-  });
+  const PowerDeviceInstructionsScreen({super.key, required this.handleNextTapped, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +34,7 @@ class PowerDeviceInstructionsScreen extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            FilledButton(
-              key: ValueKey('screen-2-cta'),
-              onPressed: handleNextTapped,
-              child: Text('Next'),
-            ),
+            FilledButton(key: ValueKey('screen-2-cta'), onPressed: handleNextTapped, child: Text('Next')),
           ],
         ),
       ),

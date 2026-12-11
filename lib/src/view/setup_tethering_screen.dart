@@ -35,10 +35,7 @@ class SetupTetheringScreen extends StatelessWidget {
             FilledButton(
               key: ValueKey('confirm-hotspot'),
               onPressed: onCtaTapped,
-              child: Text(
-                'Next',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
+              child: Text('Next', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -57,11 +54,20 @@ class SetupTetheringScreen extends StatelessWidget {
             style: textTheme,
             children: [
               const TextSpan(text: 'In your phone\'s settings, go to '),
-              TextSpan(text: 'Settings', style: textTheme!.copyWith(fontStyle: FontStyle.italic)),
+              TextSpan(
+                text: 'Settings',
+                style: textTheme!.copyWith(fontStyle: FontStyle.italic),
+              ),
               const TextSpan(text: ' > '),
-              TextSpan(text: 'Personal Hotspot.', style: textTheme.copyWith(fontWeight: FontWeight.bold)),
+              TextSpan(
+                text: 'Personal Hotspot.',
+                style: textTheme.copyWith(fontWeight: FontWeight.bold),
+              ),
               const TextSpan(text: '\n\nMake sure "'),
-              TextSpan(text: 'Allow Others to Join', style: textTheme.copyWith(fontWeight: FontWeight.bold)),
+              TextSpan(
+                text: 'Allow Others to Join',
+                style: textTheme.copyWith(fontWeight: FontWeight.bold),
+              ),
               const TextSpan(text: "\" is enabled:"),
             ],
           ),
@@ -85,9 +91,15 @@ class SetupTetheringScreen extends StatelessWidget {
             style: textTheme,
             children: [
               const TextSpan(text: 'In your phone\'s settings, find '),
-              TextSpan(text: 'Hotspot & Tethering', style: textTheme!.copyWith(fontWeight: FontWeight.bold)),
+              TextSpan(
+                text: 'Hotspot & Tethering',
+                style: textTheme!.copyWith(fontWeight: FontWeight.bold),
+              ),
               const TextSpan(text: '. This normally lives under "Network & Internet" or "Connections."\n\nLook for the '),
-              TextSpan(text: 'Bluetooth tethering', style: textTheme.copyWith(fontWeight: FontWeight.bold)),
+              TextSpan(
+                text: 'Bluetooth tethering',
+                style: textTheme.copyWith(fontWeight: FontWeight.bold),
+              ),
               const TextSpan(text: ' toggle and make sure it\'s enabled:'),
             ],
           ),

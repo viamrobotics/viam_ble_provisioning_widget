@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'reconnect_machines_screen.dart';
 import 'provision_new_machine_screen.dart';

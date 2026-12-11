@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'package:viam_flutter_bluetooth_provisioning_widget/viam_flutter_bluetooth_provisioning_widget.dart';
@@ -28,7 +28,11 @@ class _ProvisionNewMachineScreenState extends State<ProvisionNewMachineScreen> {
       _errorString = null;
     });
     try {
-      final viam = await Viam.withApiKey(dotenv.env['API_KEY_ID']!, dotenv.env['API_KEY']!);
+      final viam = await Viam.withApiKey(
+        dotenv.env['API_KEY_ID']!,
+        dotenv.env['API_KEY']!,
+        serviceHost: 'app.viam.com',
+      );
       final (robot, mainPart) = await Utils.createRobot(viam);
       setState(() {
         _robotName = robot.name;
@@ -68,6 +72,7 @@ class _ProvisionNewMachineScreenState extends State<ProvisionNewMachineScreen> {
         psk: dotenv.env['PSK'] ?? 'viamsetup',
         fragmentId: null,
         agentMinimumVersion: '0.20.0',
+        appAddress: 'https://app.viam.com:443',
         copy: BluetoothProvisioningFlowCopy(
           checkingOnlineSuccessSubtitle: '${robot.name} is connected and ready to use.',
         ),

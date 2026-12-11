@@ -35,12 +35,7 @@ class _BluetoothScanningScreenState extends State<BluetoothScanningScreen> {
         return AlertDialog(
           title: Text(title),
           content: Text(subtitle),
-          actions: <Widget>[
-            OutlinedButton(
-              child: Text(ctaText),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
+          actions: <Widget>[OutlinedButton(child: Text(ctaText), onPressed: () => Navigator.pop(context))],
         );
       },
     );
@@ -55,11 +50,7 @@ class _BluetoothScanningScreenState extends State<BluetoothScanningScreen> {
             ? const Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 24),
-                    Text('Connecting...'),
-                  ],
+                  children: [CircularProgressIndicator(), SizedBox(height: 24), Text('Connecting...')],
                 ),
               )
             : Column(
@@ -106,8 +97,10 @@ class _BluetoothScanningScreenState extends State<BluetoothScanningScreen> {
                                   leading: Icon(Icons.bluetooth, color: const Color(0xFF8B949E), size: 20),
                                   horizontalTitleGap: 16,
                                   minLeadingWidth: 0,
-                                  title: Text(widget.viewModel.deviceName(widget.viewModel.uniqueDevices[index]),
-                                      style: Theme.of(context).textTheme.bodyLarge),
+                                  title: Text(
+                                    widget.viewModel.deviceName(widget.viewModel.uniqueDevices[index]),
+                                    style: Theme.of(context).textTheme.bodyLarge,
+                                  ),
                                   onTap: () async {
                                     await _onDeviceTapped(widget.viewModel.uniqueDevices[index]);
                                   },

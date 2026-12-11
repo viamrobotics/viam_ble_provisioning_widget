@@ -18,8 +18,7 @@ class BluetoothProvisioningFlowCopy {
     this.bluetoothScanningScanCtaText = 'Scan network again',
     this.bluetoothScanningNotSeeingDeviceCtaText = 'Not seeing your device?',
     this.bluetoothScanningTipsDialogTitle = 'Tips',
-    this.bluetoothScanningTipsDialogSubtitle =
-        'If the device isn\'t showing up, ensure Bluetooth is on and that the device is plugged in and turned on.\n\nYou may also need to change your phone\'s Bluetooth settings to allow it to connect to new devices.',
+    this.bluetoothScanningTipsDialogSubtitle = 'If the device isn\'t showing up, ensure Bluetooth is on and that the device is plugged in and turned on.\n\nYou may also need to change your phone\'s Bluetooth settings to allow it to connect to new devices.',
     this.bluetoothScanningTipsDialogCtaText = 'Close',
     // Connected device screen
     this.connectedDeviceTitle = 'Choose your Wi-Fi',
@@ -27,8 +26,7 @@ class BluetoothProvisioningFlowCopy {
     this.connectedDeviceNotSeeingDeviceCtaText = 'Not seeing your network?',
     this.connectedDeviceScanCtaText = 'Scan network again',
     this.connectedDeviceTipsDialogTitle = 'Tips',
-    this.connectedDeviceTipsDialogSubtitle =
-        'Make sure that the network isn\'t hidden and that your device is within range of your Wi-Fi router.\n\nPlease note that a 2.4GHz network is required.',
+    this.connectedDeviceTipsDialogSubtitle = 'Make sure that the network isn\'t hidden and that your device is within range of your Wi-Fi router.\n\nPlease note that a 2.4GHz network is required.',
     this.connectedDeviceTipsDialogCtaText = 'Close',
     // Existing machine dialog
     this.existingMachineDialogTitle = 'Existing Machine',
@@ -62,8 +60,7 @@ class BluetoothProvisioningFlowCopy {
     this.checkAgentOnlineSuccessSubtitle = 'Your machine is connected to the Internet',
     // Pairing instructions
     this.pairingInstructionsTitle = 'Pair with your machine',
-    this.pairingInstructionsAndroidSubtitle =
-        'Next, pair your phone to your machine just like you’d pair with any other Bluetooth device, and come back to this page.\n\nYou may need to tap “Pair new device” before you can see the machine.\n\nAccept any pairing dialogs that pop up.',
+    this.pairingInstructionsAndroidSubtitle = 'Next, pair your phone to your machine just like you’d pair with any other Bluetooth device, and come back to this page.\n\nYou may need to tap “Pair new device” before you can see the machine.\n\nAccept any pairing dialogs that pop up.',
     this.pairingInstructionsIOSSubtitle =
         'Next, pair your phone to your machine just like you’d pair with any other Bluetooth device, and come back to this page.',
   });

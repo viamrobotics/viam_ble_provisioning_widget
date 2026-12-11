@@ -1,12 +1,7 @@
 part of '../../viam_flutter_bluetooth_provisioning_widget.dart';
 
 class NameConnectedDeviceScreen extends StatefulWidget {
-  const NameConnectedDeviceScreen({
-    super.key,
-    required this.connectedPeripheral,
-    required this.ssid,
-    required this.passkey,
-  });
+  const NameConnectedDeviceScreen({super.key, required this.connectedPeripheral, required this.ssid, required this.passkey});
 
   final String? ssid;
   final String? passkey;
@@ -38,9 +33,7 @@ class _NameConnectedDeviceScreenState extends State<NameConnectedDeviceScreen> {
             controller: _nameController,
             autofocus: true,
             cursorColor: Colors.blue,
-            decoration: InputDecoration(
-              label: Text("Name"),
-            ),
+            decoration: InputDecoration(label: Text("Name")),
             textInputAction: TextInputAction.done,
           ),
           Padding(
@@ -51,10 +44,7 @@ class _NameConnectedDeviceScreenState extends State<NameConnectedDeviceScreen> {
             ),
           ),
           const SizedBox(height: 32),
-          FilledButton(
-            onPressed: () {},
-            child: const Text("Done"),
-          ),
+          FilledButton(onPressed: () {}, child: const Text("Done")),
         ],
       ),
     );

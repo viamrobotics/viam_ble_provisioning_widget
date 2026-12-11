@@ -39,16 +39,15 @@ class BluetoothScanningScreenViewModel extends ChangeNotifier {
   StreamSubscription<bool>? _scanningSubscription;
 
   BluetoothScanningScreenViewModel({
-    required ScanBluetoothDevicesRepository scanBluetoothDevicesRepository,
-    required ConnectBluetoothDeviceRepository connectBluetoothDeviceRepository,
+    required this._scanBluetoothDevicesRepository,
+    required this._connectBluetoothDeviceRepository,
     required this.title,
     required this.scanCtaText,
     required this.notSeeingDeviceCtaText,
     required this.tipsDialogTitle,
     required this.tipsDialogSubtitle,
     required this.tipsDialogCtaText,
-  })  : _scanBluetoothDevicesRepository = scanBluetoothDevicesRepository,
-        _connectBluetoothDeviceRepository = connectBluetoothDeviceRepository {
+  }) {
     _devicesSubscription = _scanBluetoothDevicesRepository.uniqueDevicesStream.listen((value) {
       uniqueDevices = value;
     });
